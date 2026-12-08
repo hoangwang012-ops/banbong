@@ -1,8 +1,7 @@
-<!DOCTYPE html>
 <html lang="vi" translate="no">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Bắn Bóng Xếp Câu Tiếng Anh — 1020 Câu</title>
 <style>
   :root {
@@ -23,12 +22,12 @@
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
-  }
-  html, body {
+  }body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
+    min-height: -webkit-fill-available;
     overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
@@ -38,8 +37,11 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
+    max-height: 100%;
+    min-height: 0;
     position: relative;
+    overflow: hidden;
   }
   #topbar {
     display: flex;
@@ -133,15 +135,21 @@
     color: #0f172a;
   }
   #subHint {
-    font-size: 20px;
+    font-size: 12px;
     color: var(--muted);
   }
 
+  #topbar {
+    flex-shrink: 0;
+  }
+  #hintbar {
+    flex-shrink: 0;
+  }
   #stageWrap {
     position: relative;
-    flex: 1;
+    flex: 1 1 auto;
     width: 100%;
-    min-height: 220px;
+    min-height: 120px;
     overflow: hidden;
     touch-action: none;
   }
@@ -246,18 +254,18 @@
     margin-bottom: 6px;
   }
   .celeb-en {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: #0f172a;
     margin-bottom: 4px;
   }
   .celeb-vi {
-    font-size: 14px;
+    font-size: 20px;
     color: #334155;
     margin-bottom: 10px;
   }
   .celeb-note {
-    font-size: 13px;
+    font-size: 20px;
     font-weight: 600;
     color: #0369a1;
     background: #e0f2fe;
@@ -267,7 +275,7 @@
     line-height: 1.45;
   }
   .timeout-note {
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 600;
     color: #92400e;
     background: #fef3c7;
@@ -284,15 +292,47 @@
   }
 
   #bottomTray {
-    min-height: 76px;
-    padding: 10px 12px;
+    flex-shrink: 0;
+    min-height: 64px;
+    max-height: 126px;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
     background: rgba(255, 255, 255, 0.95);
     border-top: 2px solid rgba(2, 132, 199, 0.22);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     z-index: 10;
+    overflow-y: auto;
+  }
+  @media (max-width: 600px) {
+    #topbar {
+      padding: 6px 8px;
+      gap: 4px;
+    }
+    .badge, select, button {
+      font-size: 11.5px;
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+    #hintbar {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    #subHint {
+      display: none;
+    }
+    #bottomTray {
+      min-height: 58px;
+      max-height: 104px;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+    }
+    .word-chip {
+      padding: 4px 9px;
+      font-size: 20px;
+      border-radius: 9px;
+    }
   }
   .tray-label {
     font-size: 11px;
@@ -313,7 +353,7 @@
   .word-chip {
     padding: 6px 12px;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
     background: #0284c7;
     color: #ffffff;
@@ -332,7 +372,7 @@
     transform: translateX(-50%);
     background: #0f172a;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 20px;
     font-weight: 600;
     padding: 7px 14px;
     border-radius: 999px;
@@ -346,7 +386,7 @@
   }
 </style>
 </head>
-<body>x
+<body>
 <div id="app">
   <div id="topbar">
     <div class="hud-group">
@@ -364,13 +404,13 @@
       </select>
       <select id="levelFilter" title="Chọn nhóm độ khó">
         <option value="all">Tất cả (1020 câu)</option>
-        <option value="basic"selected>Cơ bản (340 câu)</option>
-        <option value="intermediate">Trung bình (340 câu)</option>
-        <option value="advanced">Nâng cao (340 câu)</option>
+        <option value="basic"selected>Cơ bản (200 câu)</option>
+        <option value="intermediate">Trung bình (200 câu)</option>
+        <option value="advanced">Nâng cao (200 câu)</option>
       </select>
     </div>
     <div class="hud-group">
-      <button id="btnShuffle" class="primary">Đổi câu khác</button>
+      <button id="btnShuffle" class="primary">Xáo trộn câu</button>
       <button id="btnSpeakSentence">Đọc câu</button>
       <button id="btnUndo">Hoàn tác</button>
       <button id="btnSkip">Câu tiếp</button>
